@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy Birthday</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: black;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* MAIN WRAPPER */
+.wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ELEPHANT FULLSCREEN */
+.wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 1;
+}
+
+/* BIRTHDAY SCREEN (TEMPORARY) */
+.birthday-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: black;
+  animation: hideText 6s ease forwards;
+}
+
+/* MAIN TEXT */
+.birthday-text {
+  color: gold;
+  font-size: clamp(2.0rem, 5vw, 3.0rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  animation: zoomFade 2.5s ease forwards;
+  text-shadow:
+    0 0 10px gold,
+    0 0 25px goldenrod,
+    0 0 50px gold;
+}
+
+/* SUB TEXT */
+.sub-text {
+  margin-top: 12px;
+  color: white;
+  font-size: clamp(1rem, 3.5vw, 1.4rem);
+  opacity: 0;
+  animation: slideUp 2s ease forwards 1.8s;
+}
+
+/* ANIMATIONS */
+@keyframes zoomFade {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* TEXT AUTO DISAPPEAR */
+@keyframes hideText {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* CREDIT */
+.credit {
+  position: absolute;
+  bottom: 6px;
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  color: #aaa;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+.credit a {
+  color: #aaa;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- 🎉 TEMP BIRTHDAY TEXT -->
+  <div class="birthday-screen">
+    <div class="birthday-text">🎉 Happy Birthday 🎉</div>
+    <div class="sub-text">Paithiyakaari ❤️</div>
+  </div>
+
+  <!-- 🐘 ELEPHANT (NO CONTROLS) -->
+  <iframe
+    title="Elephant 3D Model"
+    src="https://sketchfab.com/models/fb87697730be49eabab52a4bcc75423d/embed?autostart=1&ui_controls=0&ui_infos=0&ui_stop=0&ui_watermark=0&transparent=1"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <!-- CREDIT -->
+  <div class="credit">
+    Elephant model by <a href="https://sketchfab.com/LOOK199" target="_blank">LOOK199</a> on
+    <a href="https://sketchfab.com" target="_blank">Sketchfab</a>
+  </div>
+
+</div>
+
+</body>
+</html>
